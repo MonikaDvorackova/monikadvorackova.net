@@ -226,7 +226,7 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
                 <div className="mobile-pad mx-auto max-w-[720px] px-4 pb-12 sm:px-5">
                   <div className="mt-6 border-t border-black/10 pt-6">
                     <div className="flex justify-center">
-                      <ResourceIcons resources={meta.resources} showLabels={false} sizeClassName="h-5 w-5" />
+                      <ResourceIcons resources={meta.resources} showLabels sizeClassName="h-4 w-4" className="justify-center gap-x-5 text-neutral-700" />
                     </div>
                   </div>
                 </div>
