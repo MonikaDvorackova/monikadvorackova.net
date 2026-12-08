@@ -24,6 +24,7 @@ interface PostMeta {
   citations?: number;
   tldr?: string;
   description?: string;
+  subtitle?: string;
 }
 
 interface AnimatedBlogPostProps {
@@ -47,7 +48,7 @@ function MarkdownComponents() {
       <h1 className="font-light text-neutral-900 mb-4 text-center">{children}</h1>
     ),
     h2: ({ children }: { children?: React.ReactNode }) => (
-      <h2 className="font-light text-neutral-800 mb-3 text-center">{children}</h2>
+      <h2 className="font-medium text-neutral-800 mb-3 text-center">{children}</h2>
     ),
     p: ({ children }: { children?: React.ReactNode }) => (
       <p className="mb-3">{children}</p>
@@ -171,13 +172,6 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
             <ArticleHeader />
           </motion.div>
 
-          <motion.hr
-            className="border-gray-200 dark:border-gray-700 my-8"
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          />
-
           <div className="mb-2 flex flex-wrap justify-center gap-1">
             {(meta.tags || []).map((tag, index) => {
               const tagLabel = formatTagLabel(tag);
@@ -191,7 +185,7 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
                   <Link
                     href={`/tags/${encodeURIComponent(tag)}`}
                     aria-label={`View all posts with tag: ${tagLabel}`}
-                    className="inline-block rounded-none bg-[#004cff] px-1.5 py-0.5 text-[10px] font-medium leading-tight text-white"
+                    className="inline-block rounded-full border border-[#c7b5a7] px-2.5 py-1 text-[11px] leading-tight text-[#6a5142]"
                   >
                     {tagLabel}
                   </Link>
@@ -205,9 +199,13 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.0 }}
           >
-            <h1 className="text-2xl font-light text-neutral-900 mb-3 text-center">
+            <h1 className="mb-3 text-center font-medium tracking-[-0.03em] text-neutral-900 text-[2rem] leading-tight sm:text-[2.15rem]">
               {meta.title}
             </h1>
+
+            {meta.subtitle ? (
+              <p className="mb-4 text-center text-sm leading-relaxed text-neutral-600">{meta.subtitle}</p>
+            ) : null}
 
             {summaryBlurb ? (
               <div className="mobile-pad">
@@ -216,7 +214,7 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
             ) : null}
 
             <article>
-              <div className="mobile-pad prose prose-sm max-w-[720px] mx-auto text-left text-neutral-900 px-4 py-4 sm:px-5 sm:py-6">
+              <div className="mobile-pad prose post-body max-w-[720px] mx-auto text-left text-neutral-900 px-4 py-3 sm:px-5 sm:py-5">
                 <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={components}>
                   {content}
                 </Markdown>
