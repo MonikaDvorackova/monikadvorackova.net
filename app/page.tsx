@@ -906,7 +906,7 @@ export default function HomePage() {
               </svg>
             </motion.div>
             <footer className="text-[10px] text-neutral-500 text-center py-3">
-              © 2026 Monika Dvorackova
+              © 2027 Monika Dvorackova
             </footer>
           </div>
         </>
