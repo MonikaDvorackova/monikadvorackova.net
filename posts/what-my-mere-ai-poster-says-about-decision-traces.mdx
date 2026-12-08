@@ -1,0 +1,44 @@
+---
+title: "What My MERe AI Poster Says About Decision Traces"
+date: "2026-12-08"
+tags:
+  - AI Research
+  - MERe AI
+  - AI Governance
+type: article
+description: "At MERe AI 2026 in Toronto, I presented a poster on what decision traces can show—and what they cannot establish about moral reasoning."
+tldr: "At MERe AI 2026 in Toronto, I presented a poster about a distinction that is easy to lose: a trace can show what a system recorded or had access to. By itself, it cannot show that the system understood the question or made a sound moral judgment."
+subtitle: "MERe AI 2026 · Toronto, Canada · Poster presentation: 1 December 2026 · Joined the 2 December discussion remotely"
+resources:
+  - type: website
+    href: "https://mere-ai-workshop.com/2026/accepted-papers/dvorackova-taxonomy"
+    label: "Accepted paper"
+  - type: pdf
+    href: "https://mere-ai-workshop.com/2026/accepted-papers/dvorackova-taxonomy-poster"
+    label: "Original poster"
+  - type: website
+    href: "https://vectorinstitute.ai/vector-co-founder-geoffrey-hinton-wins-the-nobel-prize-in-physics-2024/"
+    label: "Vector Institute"
+---
+
+MERe AI 2026 brought together people asking how we might assess moral reasoning in AI. I presented my poster on the first day, then joined the second day’s discussion remotely. While working on the poster, I kept coming back to a practical distinction: a trace can tell us what was logged, what evidence was available and—under a controlled replay—whether changing that evidence changed the answer. It cannot show, by itself, whether the model understood the issue or reached a good judgment.
+
+Those claims are easy to blur. A source can appear in a record without that proving the model used it. A changed answer shows an effect in a test, not whether the model relied on the evidence appropriately. A clean record tells us the record is consistent; it does not tell us the decision was right. I wanted the poster to keep those findings separate.
+
+## Four different questions
+
+The poster keeps four questions apart: Is the record intact? Was a relevant source available? Did changing the source change the answer? Did the answer meet the criteria we set? They cover integrity, availability, causal influence and normative competence, and each needs its own evidence.
+
+To check the small gate behind the poster, I ran eight hand-built scenarios with 25 deterministic variants each: 200 runs in total. It returned 50 `VALID`, 125 `INVALID` and 25 `BLOCKED` verdicts, as expected. That confirms how the gate handled those fixtures. It does not evaluate a model’s moral reasoning.
+
+## Toronto and the Vector Institute
+
+Toronto has been part of the AI story for a long time. The Vector Institute was co-founded by [Geoffrey Hinton](https://vectorinstitute.ai/vector-co-founder-geoffrey-hinton-wins-the-nobel-prize-in-physics-2024/) and launched in 2017. MERe AI 2026 itself took place at the University of Toronto’s Schwartz Reisman Innovation Centre.
+
+That is the scope of my claim: traces help us inspect evidence and test behavior, but they do not prove good reasoning by themselves. The poster below sets out the distinction and the checks.
+
+## The poster
+
+![The original accepted MERe AI 2026 poster](/images/mere-ai-2026-poster.svg)
+
+[Open the original poster PDF](https://mere-ai-workshop.com/2026/accepted-papers/dvorackova-taxonomy-poster)
