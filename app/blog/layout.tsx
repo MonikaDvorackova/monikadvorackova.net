@@ -34,7 +34,7 @@ export default function BlogLayout({
         {children}
       </div>
       <footer className="shrink-0 border-t border-black/10 bg-[rgba(253,242,233,0.92)] py-3 text-center text-[10px] font-light leading-snug text-neutral-600">
-        © 2026 Monika Dvorackova
+        © 2027 Monika Dvorackova
       </footer>
     </div>
   );
