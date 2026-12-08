@@ -566,8 +566,8 @@ a {
 /* Shared writing article presentation */
 .prose.post-body {
   max-width: 720px;
-  font-size: 0.9rem;
-  line-height: 1.65;
+  font-size: 0.82rem;
+  line-height: 1.62;
   color: #292521;
 }
 .prose.post-body p {
