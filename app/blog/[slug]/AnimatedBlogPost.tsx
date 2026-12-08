@@ -36,6 +36,7 @@ type CodeProps = React.HTMLAttributes<HTMLElement> & {
   inline?: boolean;
   className?: string;
   children?: React.ReactNode;
+  node?: unknown;
 };
 
 function extractText(children: React.ReactNode): string {
@@ -125,11 +126,12 @@ function MarkdownComponents() {
         </pre>
       );
     },
-    code: ({ inline, children, ...props }: CodeProps) => {
-      if (inline) {
+    code: ({ inline, className, children, node: _node, ...props }: CodeProps) => {
+      const isInline = inline ?? !className;
+      if (isInline) {
         return (
           <code
-            className="font-mono font-bold text-[0.95em] leading-[1.65] text-[#2563eb]"
+            className="inline font-mono font-semibold text-[0.95em] leading-[1.65] text-[#76543f]"
             style={{ fontWeight: 700 }}
             {...props}
           >
