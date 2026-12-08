@@ -566,14 +566,26 @@ a {
 /* Shared writing article presentation */
 .prose.post-body {
   max-width: 720px;
-  font-size: 1rem;
-  line-height: 1.68;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: #292521;
 }
 .prose.post-body p {
   margin: 0 0 1.15rem;
-  font-size: 1rem;
-  line-height: 1.68;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.prose.post-body ul,
+.prose.post-body ol,
+.prose.post-body li,
+.prose.post-body blockquote,
+.prose.post-body table,
+.prose.post-body th,
+.prose.post-body td {
+  font-size: inherit;
+  line-height: inherit;
 }
 .prose.post-body h1,
 .prose.post-body h2,
@@ -617,10 +629,5 @@ a {
   border-left-color: #9a6f52;
 }
 @media (max-width: 639px) {
-  .prose.post-body,
-  .prose.post-body p {
-    font-size: 0.98rem;
-    line-height: 1.65;
-  }
   .prose.post-body h2 { font-size: 1.2rem; }
 }
