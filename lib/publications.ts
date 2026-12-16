@@ -20,6 +20,18 @@ export type PublicationItem = {
 /** Curated external publications (not MDX posts). */
 export const PUBLICATIONS_DATA: PublicationItem[] = [
   {
+    id: "finite-memory-and-world-models",
+    title: "Finite-Memory Hypothesis Testing and World Models",
+    subtitle: "Research overview",
+    blurb:
+      "Three mathematical manuscripts on testing with limited memory, followed by a research direction on learned models and planning inspired by Nick Bostrom’s simulation argument.",
+    outlet: "Research",
+    href: "/blog/finite-memory-and-world-models",
+    date: "2026",
+    caption: "Work in progress",
+    tags: ["Mathematics", "World Models"],
+  },
+  {
     id: "jaike-auditability-2026",
     title:
       "Why Auditability Fails in Current Generative AI Systems: A Governance Perspective",

@@ -154,11 +154,16 @@ export default function WritingList({ posts }: { posts: ListingPost[] }) {
           ))}
           <div className="flex shrink-0 self-stretch"><SpeakingCard mobile /></div>
           {writingPosts.map((post) => (
-            <div key={`${post.slug}-b`} className="flex shrink-0 self-stretch">
+            <div
+              key={`${post.slug}-b`}
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
               <PostListingCard post={post} solo mobileSolo={isMobile} />
             </div>
           ))}
-          <div className="flex shrink-0 self-stretch"><SpeakingCard mobile /></div>
+          <div aria-hidden="true" inert className="flex shrink-0 self-stretch"><SpeakingCard mobile /></div>
         </div>
       </div>
     );
@@ -194,7 +199,12 @@ export default function WritingList({ posts }: { posts: ListingPost[] }) {
           ))}
           <div className="flex shrink-0 self-stretch"><SpeakingCard /></div>
           {secondLoop.map((post) => (
-            <div key={`${post.slug}-writing-b`} className="flex shrink-0 self-stretch">
+            <div
+              key={`${post.slug}-writing-b`}
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
               <PostListingCard
                 post={post}
                 onPointerInsideCard={() => {
@@ -203,8 +213,8 @@ export default function WritingList({ posts }: { posts: ListingPost[] }) {
               />
             </div>
           ))}
- 
-          <div className="flex shrink-0 self-stretch"><SpeakingCard /></div>       </div>
+
+          <div aria-hidden="true" inert className="flex shrink-0 self-stretch"><SpeakingCard /></div>       </div>
       </div>
     </div>
   );

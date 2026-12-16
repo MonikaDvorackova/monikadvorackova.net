@@ -20,6 +20,7 @@ type BlogPostMeta = {
   tags: string[];
   tldr?: string;
   description?: string;
+  subtitle?: string;
   citations?: number;
   resources?: Resource[];
   readingTimeMin?: number;
@@ -164,6 +165,7 @@ export default async function BlogPostPage(
     tags: parseTags(d.tags),
     tldr: d.tldr ? String(d.tldr) : undefined,
     description: d.description ? String(d.description) : undefined,
+    subtitle: d.subtitle ? String(d.subtitle) : undefined,
     citations: typeof d.citations === "number" ? (d.citations as number) : undefined,
     resources: parseResources(d.resources),
     readingTimeMin: estimateReadingTimeMinutes(bodyMarkdown),

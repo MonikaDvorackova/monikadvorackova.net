@@ -26,6 +26,7 @@ function PublicationCard({
   onPointerInsideCard?: () => void;
 }) {
   const hasLink = Boolean(item.href?.trim());
+  const isExternal = hasLink && !item.href?.startsWith("/");
   const readingMinutes =
     typeof item.readingMinutes === "number" && item.readingMinutes > 0
       ? item.readingMinutes
@@ -62,7 +63,7 @@ function PublicationCard({
               >
                 {item.title}
               </div>
-              {hasLink ? (
+              {isExternal ? (
                 <FaExternalLinkAlt
                   className="mt-0.5 h-3 w-3 shrink-0 text-black transition-colors group-hover:text-[#004cff]"
                   aria-hidden
@@ -161,9 +162,9 @@ function PublicationCard({
     return (
       <a
         href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${item.title}${item.subtitle ? `. ${item.subtitle}` : ""}. Opens in a new tab.`}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        aria-label={`${item.title}${item.subtitle ? `. ${item.subtitle}` : ""}${isExternal ? ". Opens in a new tab." : ""}`}
         className={`${cardHoverClass} cursor-pointer`}
         style={cardStyle}
         onPointerEnter={onPointerInsideCard}
@@ -292,7 +293,12 @@ export default function PublicationsList() {
             </div>
           ))}
           {items.map((item) => (
-            <div key={`${item.id}-b`} className="flex shrink-0 self-stretch">
+            <div
+              key={`${item.id}-b`}
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
               <PublicationCard item={item} solo mobileSolo={isMobile} />
             </div>
           ))}
@@ -329,13 +335,19 @@ export default function PublicationsList() {
             />
           ))}
           {secondLoop.map((item) => (
-            <PublicationCard
+            <div
               key={`${item.id}-pub-b`}
-              item={item}
-              onPointerInsideCard={() => {
-                pausedRef.current = true;
-              }}
-            />
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
+              <PublicationCard
+                item={item}
+                onPointerInsideCard={() => {
+                  pausedRef.current = true;
+                }}
+              />
+            </div>
           ))}
         </div>
       </div>

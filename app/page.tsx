@@ -1,5 +1,6 @@
 // app/page.tsx
 "use client";
+
 import { STACK_GROUPS } from "@/lib/stack";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
@@ -253,7 +254,6 @@ const SERVICES = [
     mobileDesc: "Workshops, mentoring, technical training.",
   },
 ] as const;
-
 
 
 /** Shared uppercase rail labels (Services uses slightly stronger tone) */
@@ -855,7 +855,8 @@ export default function HomePage() {
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] sm:text-xs text-zinc-700">
               <a href="https://www.oreilly.com/radar/the-preservation-gap-in-the-ai-stack-why-capability-is-advancing-faster-than-reconstructability/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#004cff]"><img src="https://www.oreilly.com/favicon.ico" width="18" height="18" alt="" loading="lazy" />O’Reilly Radar <span className="text-zinc-400">· Author</span></a>
               <a href="https://doi.org/10.37819/Jaike.26.0013" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">JAIKE <span className="text-zinc-400">· Published research</span></a>
-              <Link href="/blog" className="hover:text-[#004cff]">AI Tinkerers <span className="text-zinc-400">· Speaker &amp; Spotlight</span></Link>
+              <a href="https://post-training.aitinkerers.org/p/top-ai-demos-49-jev-vs-flash-lite-ambient-ai-voice-gtm" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">AI Tinkerers <span className="text-zinc-400">· Speaker &amp; Spotlight</span></a>
+              <a href="https://www.mere-ai-workshop.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">MERe AI 2026 <span className="text-zinc-400">· Reviewer</span></a>
             </div>
           </section>
 
@@ -900,7 +901,7 @@ export default function HomePage() {
               </svg>
             </motion.div>
             <footer className="text-[10px] text-neutral-500 text-center py-3">
-              © 2026 Monika Dvorackova
+              © 2027 Monika Dvorackova
             </footer>
           </div>
         </>
