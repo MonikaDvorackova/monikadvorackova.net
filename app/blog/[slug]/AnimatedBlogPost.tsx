@@ -4,6 +4,9 @@
 import React from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 import ArticleHeader from "@/components/ArticleHeader";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -21,6 +24,7 @@ interface PostMeta {
   citations?: number;
   tldr?: string;
   description?: string;
+  subtitle?: string;
 }
 
 interface AnimatedBlogPostProps {
@@ -32,6 +36,7 @@ type CodeProps = React.HTMLAttributes<HTMLElement> & {
   inline?: boolean;
   className?: string;
   children?: React.ReactNode;
+  node?: unknown;
 };
 
 function extractText(children: React.ReactNode): string {
@@ -44,28 +49,15 @@ function MarkdownComponents() {
       <h1 className="font-light text-neutral-900 mb-4 text-center">{children}</h1>
     ),
     h2: ({ children }: { children?: React.ReactNode }) => (
-      <h2 className="font-light text-neutral-800 mb-3 text-center">{children}</h2>
+      <h2 className="font-medium text-neutral-800 mb-3 text-center">{children}</h2>
     ),
     p: ({ children }: { children?: React.ReactNode }) => (
       <p className="mb-3">{children}</p>
     ),
     table: ({ children }: { children?: React.ReactNode }) => (
-      <table
-        style={{
-          margin: "1.5rem auto",
-          width: "fit-content",
-          borderCollapse: "collapse",
-          background: "transparent",
-        }}
-      >
-        {children}
-      </table>
-    ),
-    th: ({ children }: { children?: React.ReactNode }) => (
-      <th style={{ border: "none", background: "transparent", padding: 0 }}>{children}</th>
-    ),
-    td: ({ children }: { children?: React.ReactNode }) => (
-      <td style={{ border: "none", background: "transparent", padding: 0 }}>{children}</td>
+      <div className="post-table-scroll">
+        <table>{children}</table>
+      </div>
     ),
     a: ({
       href,
@@ -134,11 +126,12 @@ function MarkdownComponents() {
         </pre>
       );
     },
-    code: ({ inline, children, ...props }: CodeProps) => {
-      if (inline) {
+    code: ({ inline, className, children, node: _node, ...props }: CodeProps) => {
+      const isInline = inline ?? !className;
+      if (isInline) {
         return (
           <code
-            className="font-mono font-bold text-[0.95em] leading-[1.65] text-[#2563eb]"
+            className="inline font-mono font-semibold text-[0.95em] leading-[1.65] text-[#76543f]"
             style={{ fontWeight: 700 }}
             {...props}
           >
@@ -181,13 +174,6 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
             <ArticleHeader />
           </motion.div>
 
-          <motion.hr
-            className="border-gray-200 dark:border-gray-700 my-8"
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          />
-
           <div className="mb-2 flex flex-wrap justify-center gap-1">
             {(meta.tags || []).map((tag, index) => {
               const tagLabel = formatTagLabel(tag);
@@ -201,7 +187,7 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
                   <Link
                     href={`/tags/${encodeURIComponent(tag)}`}
                     aria-label={`View all posts with tag: ${tagLabel}`}
-                    className="inline-block rounded-none bg-[#004cff] px-1.5 py-0.5 text-[10px] font-medium leading-tight text-white"
+                    className="inline-block rounded-full border border-[#c7b5a7] px-2.5 py-1 text-[11px] leading-tight text-[#6a5142]"
                   >
                     {tagLabel}
                   </Link>
@@ -215,9 +201,13 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.0 }}
           >
-            <h1 className="text-2xl font-light text-neutral-900 mb-3 text-center">
+            <h1 className="mb-3 text-center font-medium tracking-[-0.03em] text-neutral-900 text-[2rem] leading-tight sm:text-[2.15rem]">
               {meta.title}
             </h1>
+
+            {meta.subtitle ? (
+              <p className="mb-4 text-center text-sm leading-relaxed text-neutral-600">{meta.subtitle}</p>
+            ) : null}
 
             {summaryBlurb ? (
               <div className="mobile-pad">
@@ -226,8 +216,8 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
             ) : null}
 
             <article>
-              <div className="mobile-pad prose prose-sm max-w-[720px] mx-auto text-left text-neutral-900 px-4 py-4 sm:px-5 sm:py-6">
-                <Markdown remarkPlugins={[remarkGfm]} components={components}>
+              <div className="mobile-pad prose post-body max-w-[720px] mx-auto text-left text-neutral-900 px-4 py-3 sm:px-5 sm:py-5">
+                <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={components}>
                   {content}
                 </Markdown>
               </div>
@@ -236,7 +226,7 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
                 <div className="mobile-pad mx-auto max-w-[720px] px-4 pb-12 sm:px-5">
                   <div className="mt-6 border-t border-black/10 pt-6">
                     <div className="flex justify-center">
-                      <ResourceIcons resources={meta.resources} showLabels={false} sizeClassName="h-5 w-5" />
+                      <ResourceIcons resources={meta.resources} showLabels sizeClassName="h-4 w-4" className="justify-center gap-x-5 text-neutral-700" />
                     </div>
                   </div>
                 </div>
@@ -252,10 +242,41 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
                 .mobile-pad img,
                 .mobile-pad video,
                 .mobile-pad pre,
-                .mobile-pad code,
-                .mobile-pad table {
+                .mobile-pad code {
                   max-width: 100%;
                   overflow-wrap: anywhere;
+                }
+
+                .prose .katex-display {
+                  padding: 0.25rem 0;
+                }
+
+                @media (max-width: 639px) {
+                  .prose .katex-display {
+                    font-size: 0.82em;
+                  }
+                }
+
+                .post-table-scroll {
+                  max-width: 100%;
+                  overflow-x: auto;
+                }
+
+                .prose .post-table-scroll table {
+                  width: 100%;
+                  overflow-wrap: normal;
+                }
+
+                .prose .post-table-scroll th,
+                .prose .post-table-scroll td {
+                  padding: 0.45rem 0.5rem !important;
+                  text-align: left;
+                  vertical-align: top;
+                }
+
+                .prose .post-table-scroll th:first-child,
+                .prose .post-table-scroll td:first-child {
+                  white-space: nowrap;
                 }
 
                 .mermaid-rendered svg {
