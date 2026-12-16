@@ -21,7 +21,9 @@
     "prebuild": "node --import tsx scripts/agent-content.ts && node --import tsx scripts/agent-index.ts --if-configured",
     "predev": "node --import tsx scripts/agent-content.ts",
     "agent:revalidate": "node --import tsx scripts/agent-revalidate.ts",
-    "agent:deliver": "node --import tsx scripts/agent-deliver.ts"
+    "agent:deliver": "node --import tsx scripts/agent-deliver.ts",
+    "check:links": "node scripts/check-links.mjs",
+    "test:smoke": "node scripts/mobile-smoke.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
