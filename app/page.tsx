@@ -39,108 +39,29 @@ const heroL = (slot: string, text: string): readonly HeroChunk[] => [{ slot, tex
 /** Tight line1 so it usually stays one wrapped row; len(line1) > len(line2) > len(line3). */
 const HERO_SCENES: readonly HeroFrame[] = [
   {
-    line1: heroL(
-      "s0-1",
-      "ML and LLM engineer — prod deploys, drift checks, on-call ownership."
-    ),
-    line2: heroL(
-      "s0-2",
-      "I consult on architecture, integration, and operator handover."
-    ),
-    line3: heroL("s0-3", "Hands-on delivery."),
+    line1: heroL("rotation-1-1", "I study how AI systems generalize and behave."),
+    line2: heroL("rotation-1-2", ""),
+    line3: heroL("rotation-1-3", ""),
   },
   {
-    line1: heroL(
-      "s1-1",
-      "I build pipelines and registries; batch and online inference under agreed SLAs."
-    ),
-    line2: heroL(
-      "s1-2",
-      "Skew and outages: mitigations in code, config, runbooks—not slides."
-    ),
-    line3: heroL("s1-3", "Production ML."),
+    line1: heroL("rotation-2-1", "I build the systems that make their behavior measurable."),
+    line2: heroL("rotation-2-2", ""),
+    line3: heroL("rotation-2-3", ""),
   },
   {
-    line1: heroL(
-      "s2-1",
-      "I engineer LLM features: prompts, eval harnesses, guardrails, CI gates before traffic."
-    ),
-    line2: heroL(
-      "s2-2",
-      "I stop regressions on cost, latency, or behavior before users see them."
-    ),
-    line3: heroL("s2-3", "LLMs I certify."),
+    line1: heroL("rotation-3-1", "I evaluate models and agents under real constraints."),
+    line2: heroL("rotation-3-2", ""),
+    line3: heroL("rotation-3-3", ""),
   },
   {
-    line1: heroL(
-      "s3-1",
-      "Metrics, logs, MLOps dashboards, named owners — wired per live model."
-    ),
-    line2: heroL(
-      "s3-2",
-      "Drift checks, deploy validation, alerts with runbook steps."
-    ),
-    line3: heroL("s3-3", "Observable ML."),
+    line1: heroL("rotation-4-1", "I take research ideas into working ML systems."),
+    line2: heroL("rotation-4-2", ""),
+    line3: heroL("rotation-4-3", ""),
   },
   {
-    line1: heroL(
-      "s4-1",
-      "Governance packs: risk, policy, docs, owners, records, audit-ready evidence."
-    ),
-    line2: heroL(
-      "s4-2",
-      "Audit lines mapped to system, release, engineer on record."
-    ),
-    line3: heroL("s4-3", "GRC-ready delivery."),
-  },
-  {
-    line1: heroL(
-      "s5-1",
-      "EU AI Act: classification, technical files, conformity for ML and LLM in scope."
-    ),
-    line2: heroL(
-      "s5-2",
-      "Law and guidance tied to repos, APIs, live deployments."
-    ),
-    line3: heroL("s5-3", "Law-aware compliance."),
-  },
-  {
-    line1: heroL(
-      "s6-1",
-      "I teach LLMs, RAG, eval, MLOps on your data and toolchain under your rules."
-    ),
-    line2: heroL(
-      "s6-2",
-      "Mentoring until teams own the workflows in-house."
-    ),
-    line3: heroL("s6-3", "Technical training."),
-  },
-  {
-    line1: heroL(
-      "s7-1",
-      "Advisory: architecture, vendor DD, launch gates, controls, blast-radius."
-    ),
-    line2: heroL(
-      "s7-2",
-      "Eval specs, guardrails, ranked mitigation backlog."
-    ),
-    line3: heroL("s7-3", "Technical due diligence."),
-  },
-  {
-    line1: heroL("s-speaking-1", "I write and speak about AI systems, RAG, and agent reliability."),
-    line2: heroL("s-speaking-2", "Research publications and international hands-on workshops."),
-    line3: heroL("s-speaking-3", "Writing & speaking."),
-  },
-  {
-    line1: heroL(
-      "s8-1",
-      "ML and AI end-to-end: versioned artifacts, owners from commit to production."
-    ),
-    line2: heroL(
-      "s8-2",
-      "Consulting and knowledge transfer so capability stays in-house."
-    ),
-    line3: heroL("s8-3", "ML · AI · MLOps · governance · teaching."),
+    line1: heroL("rotation-5-1", "I work across AI research, engineering, and production."),
+    line2: heroL("rotation-5-2", ""),
+    line3: heroL("rotation-5-3", ""),
   },
 ];
 
