@@ -129,7 +129,12 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
             </div>
           ))}
           {allPosts.map((post) => (
-            <div key={`${post.slug}-b`} className="flex shrink-0 self-stretch">
+            <div
+              key={`${post.slug}-b`}
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
               <PostListingCard post={post} solo mobileSolo={isMobile} />
             </div>
           ))}
@@ -169,7 +174,12 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
           ))}
 
           {secondLoop.map((post) => (
-            <div key={`${post.slug}-card-b`} className="flex shrink-0 self-stretch">
+            <div
+              key={`${post.slug}-card-b`}
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
               <PostListingCard
                 post={post}
                 onPointerInsideCard={() => {
