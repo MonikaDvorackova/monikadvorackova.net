@@ -362,7 +362,12 @@ export default function PublicationsList() {
             </div>
           ))}
           {items.map((item) => (
-            <div key={`${item.id}-b`} className="flex shrink-0 self-stretch">
+            <div
+              key={`${item.id}-b`}
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
               <PublicationCard item={item} solo mobileSolo={isMobile} />
             </div>
           ))}
@@ -399,13 +404,19 @@ export default function PublicationsList() {
             />
           ))}
           {secondLoop.map((item) => (
-            <PublicationCard
+            <div
               key={`${item.id}-pub-b`}
-              item={item}
-              onPointerInsideCard={() => {
-                pausedRef.current = true;
-              }}
-            />
+              aria-hidden="true"
+              inert
+              className="flex shrink-0 self-stretch"
+            >
+              <PublicationCard
+                item={item}
+                onPointerInsideCard={() => {
+                  pausedRef.current = true;
+                }}
+              />
+            </div>
           ))}
         </div>
       </div>
