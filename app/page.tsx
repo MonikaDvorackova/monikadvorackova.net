@@ -866,7 +866,7 @@ export default function HomePage() {
                   width={2089}
                   height={374}
                   unoptimized
-                  className="h-4 w-auto"
+                  className="h-3 w-auto"
                 />
                 <span className="text-zinc-500">· Speaker &amp; Spotlight</span>
               </a>
@@ -877,12 +877,12 @@ export default function HomePage() {
                 className="inline-flex min-h-8 max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center hover:text-[#004cff]"
               >
                 <Image
-                  src="https://static.wixstatic.com/media/366606_33968cb8b64f4c36bd11cd4b49167221~mv2.jpg"
+                  src="https://static.wixstatic.com/media/2e2353_846eb4a5858c4b2abb9b4ee129c7b15b~mv2.png"
                   alt=""
-                  width={258}
-                  height={198}
+                  width={299}
+                  height={170}
                   unoptimized
-                  className="h-7 w-auto"
+                  className="h-4 w-auto"
                 />
                 <span>WiML at NeurIPS 2026</span>
                 <span className="text-zinc-500">· Mentoring, Paris</span>
