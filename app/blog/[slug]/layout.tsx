@@ -5,6 +5,7 @@ import path from "path";
 import matter from "gray-matter";
 import { Metadata } from "next";
 import { ReactNode } from "react";
+import Link from "next/link";
 
 async function getPostTitle(slug: string): Promise<string> {
   try {
@@ -38,8 +39,21 @@ export default function BlogPostLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain">
-      {children}
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <nav aria-label="Article navigation" className="page-gutter-x shrink-0 border-b border-black/10 bg-[#fdf2e9]">
+        <div className="mx-auto max-w-[800px]">
+          <Link
+            href="/blog#writings"
+            scroll={false}
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-neutral-700 hover:text-neutral-950 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#004cff]"
+          >
+            <span aria-hidden="true">←</span> Back to Writings
+          </Link>
+        </div>
+      </nav>
+      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain">
+        {children}
+      </div>
     </div>
   );
 }

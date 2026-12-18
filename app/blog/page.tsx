@@ -59,12 +59,12 @@ function normalizePosts(data: unknown): Post[] {
   return Array.from(new Map(out.map((p) => [p.slug, p])).values());
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionLabel({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
     <div className="w-full pb-2 sm:pb-3">
-      <div className="text-center text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-black/35">
+      <h2 id={id} className="text-center text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-black/35">
         {children}
-      </div>
+      </h2>
     </div>
   );
 }
@@ -120,10 +120,13 @@ export default function BlogPage() {
   useEffect(() => {
     if (!isLoaded) return;
     const raw = window.location.hash.replace(/^#/, "");
-    if (!raw || !["aigov", "software"].includes(raw)) return;
-    requestAnimationFrame(() => {
-      document.getElementById(raw)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!["aigov", "software", "writings"].includes(raw)) return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById(raw);
+      if (raw === "writings") section?.focus({ preventScroll: true });
+      section?.scrollIntoView({ behavior: raw === "writings" ? "auto" : "smooth", block: "start" });
     });
+    return () => cancelAnimationFrame(frame);
   }, [isLoaded]);
 
   const softwarePosts = posts.filter((p) => p.type === "software");
@@ -145,7 +148,7 @@ export default function BlogPage() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-hidden py-6 sm:py-10 md:py-12">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain py-6 sm:py-10 md:py-12">
           <div className="page-gutter-x w-full max-w-5xl mx-auto flex flex-col pb-6 sm:pb-10">
             {hasSoftware && (
               <motion.section
@@ -195,13 +198,16 @@ export default function BlogPage() {
             {true && (
               <div className={`w-full${writingsTopPad ? " mt-7 sm:mt-10" : ""}`}>
                 <motion.section
-                  className="w-full"
+                  id="writings"
+                  aria-labelledby="writings-heading"
+                  tabIndex={-1}
+                  className="w-full scroll-mt-6"
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 24 }}
                   transition={{ duration: 0.8, delay: 0.5 }}
                 >
                   <div className="w-full max-w-3xl mx-auto">
-                    <SectionLabel>Writing &amp; Speaking</SectionLabel>
+                    <SectionLabel id="writings-heading">Writing &amp; Speaking</SectionLabel>
                     <SectionPanel>
                       <WritingList posts={articlePosts} />
                     </SectionPanel>
