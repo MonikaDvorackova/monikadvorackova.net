@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import CarouselEdgeFog from "@/components/CarouselEdgeFog";
-import { useBlogCarouselMobileLayout } from "@/lib/blogCarouselMobileMedia";
+import { BLOG_MARQUEE_SPEED, useBlogCarouselMobileLayout, useBlogMobileMarqueeSpeed } from "@/lib/blogCarouselMobileMedia";
 
 function estimateReadingMinutes(...parts: (string | undefined)[]): number {
   const text = parts.filter(Boolean).join(" ");
@@ -188,6 +188,7 @@ export default function PublicationsList() {
   const pausedRef = useRef(false);
 
   const isMobile = useBlogCarouselMobileLayout();
+  const mobileTrackRef = useBlogMobileMarqueeSpeed(BLOG_MARQUEE_SPEED.publications);
 
   const useMarquee = items.length >= 2 && !isMobile;
   const firstLoop = items;
@@ -204,7 +205,7 @@ export default function PublicationsList() {
     let last = performance.now();
     let x = 0;
     let centerPad = 0;
-    const speed = 20;
+    const speed = BLOG_MARQUEE_SPEED.publications;
 
     type DocWithFonts = Document & { fonts?: { ready: Promise<void> } };
     const fontsReady: Promise<void> =
@@ -270,19 +271,11 @@ export default function PublicationsList() {
       >
         <CarouselEdgeFog />
         <div
+          ref={mobileTrackRef}
           className="blog-carousel-mobile-marquee relative z-0 flex w-max items-stretch gap-2 py-0.5 px-0.5"
           onTouchStart={(e) => { e.currentTarget.style.animationPlayState = "paused"; }}
           onTouchEnd={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
           onTouchCancel={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
-          style={
-            {
-              "--blog-marquee-sec": "46s",
-              animation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 46s) linear infinite",
-              WebkitAnimation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 46s) linear infinite",
-            } as CSSProperties
-          }
         >
           {items.map((item) => (
             <div key={`${item.id}-a`} className="flex shrink-0 self-stretch">

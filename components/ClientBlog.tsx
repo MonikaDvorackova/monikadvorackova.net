@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import CarouselEdgeFog from "@/components/CarouselEdgeFog";
 import PostListingCard, { type ListingPost } from "@/components/PostListingCard";
-import { useBlogCarouselMobileLayout } from "@/lib/blogCarouselMobileMedia";
+import { BLOG_MARQUEE_SPEED, useBlogCarouselMobileLayout, useBlogMobileMarqueeSpeed } from "@/lib/blogCarouselMobileMedia";
 
 export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[]; extras?: ListingPost[] }) {
   const allPosts = [...posts, ...extras];
@@ -12,6 +12,7 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
   const pausedRef = useRef(false);
 
   const isMobile = useBlogCarouselMobileLayout();
+  const mobileTrackRef = useBlogMobileMarqueeSpeed(BLOG_MARQUEE_SPEED.software);
 
   const useMarquee = allPosts.length >= 2 && !isMobile;
   const firstLoop = allPosts;
@@ -27,7 +28,7 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
     let raf = 0;
     let last = performance.now();
     let x = 0;
-    const speed = 29;
+    const speed = BLOG_MARQUEE_SPEED.software;
     let centerPad = 0;
 
     type DocWithFonts = Document & { fonts?: { ready: Promise<void> } };
@@ -101,19 +102,11 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
       >
         <CarouselEdgeFog />
         <div
+          ref={mobileTrackRef}
           className="blog-carousel-mobile-marquee relative z-0 flex w-max items-stretch gap-2 py-0.5 px-0.5"
           onTouchStart={(e) => { e.currentTarget.style.animationPlayState = "paused"; }}
           onTouchEnd={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
           onTouchCancel={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
-          style={
-            {
-              "--blog-marquee-sec": "28s",
-              animation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 28s) linear infinite",
-              WebkitAnimation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 28s) linear infinite",
-            } as CSSProperties
-          }
         >
           {allPosts.map((post) => (
             <div key={`${post.slug}-a`} className="flex shrink-0 self-stretch">

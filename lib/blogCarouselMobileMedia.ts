@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 /** Portrait phones + phone landscape (wide CSS width). */
 export const BLOG_CAROUSEL_MOBILE_QUERIES = [
@@ -37,4 +37,29 @@ export function useBlogCarouselMobileLayout(): boolean {
     getBlogCarouselMobileMatches,
     () => false
   );
+}
+
+export const BLOG_MARQUEE_SPEED = {
+  software: 44,
+  publications: 25,
+  writing: 15,
+} as const;
+
+/** CSS moves half of the duplicated track per cycle. Use a distance-based
+ * duration so adding cards does not change the visual speed. */
+export function useBlogMobileMarqueeSpeed(pixelsPerSecond: number) {
+  return useCallback((track: HTMLDivElement | null) => {
+    if (!track) return;
+    const update = () => {
+      const distance = track.getBoundingClientRect().width / 2;
+      if (distance > 0) {
+        track.style.setProperty("--blog-marquee-sec", `${distance / pixelsPerSecond}s`);
+      }
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [pixelsPerSecond]);
 }
