@@ -164,16 +164,16 @@ export default function AnimatedBlogPost({ meta, content }: AnimatedBlogPostProp
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
-      <motion.header
-        className="blog-ambient-surface page-gutter-x"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <ArticleHeader />
-      </motion.header>
       <div className="page-gutter-x">
         <div className="max-w-[800px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <ArticleHeader />
+          </motion.div>
+
           <div className="mb-2 flex flex-wrap justify-center gap-1">
             {(meta.tags || []).map((tag, index) => {
               const tagLabel = formatTagLabel(tag);
