@@ -854,15 +854,36 @@ export default function HomePage() {
             <h2 id="recognition-heading" className="text-center text-[9px] font-semibold tracking-[0.18em] uppercase text-black/40">Featured in &amp; Professional Engagements</h2>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] sm:text-xs text-zinc-700">
               <a href="https://www.oreilly.com/radar/the-preservation-gap-in-the-ai-stack-why-capability-is-advancing-faster-than-reconstructability/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#004cff]"><img src="https://www.oreilly.com/favicon.ico" width="18" height="18" alt="" loading="lazy" />O’Reilly Radar <span className="text-zinc-400">· Author</span></a>
-              <a href="https://doi.org/10.37819/Jaike.26.0013" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">JAIKE <span className="text-zinc-400">· Published research</span></a>
-              <a href="https://post-training.aitinkerers.org/p/top-ai-demos-49-jev-vs-flash-lite-ambient-ai-voice-gtm" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">AI Tinkerers <span className="text-zinc-400">· Speaker &amp; Spotlight</span></a>
-              <a href="https://www.mere-ai-workshop.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">MERe AI 2026 <span className="text-zinc-400">· Reviewer</span></a>
+              <a
+                href="https://post-training.aitinkerers.org/p/top-ai-demos-49-jev-vs-flash-lite-ambient-ai-voice-gtm"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-8 max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center hover:text-[#004cff]"
+              >
+                <Image
+                  src="https://images.aitinkerers.org/ai_tinkerers/logos/ai-tinkerers-transparent-extra-large.png"
+                  alt="AI Tinkerers"
+                  width={2089}
+                  height={374}
+                  unoptimized
+                  className="h-4 w-auto"
+                />
+                <span className="text-zinc-500">· Speaker &amp; Spotlight</span>
+              </a>
               <a
                 href="https://www.wiml.org/events/wiml-workshop-neurips-2026-%7C-paris-france"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-1 text-center hover:text-[#004cff]"
+                className="inline-flex min-h-8 max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center hover:text-[#004cff]"
               >
+                <Image
+                  src="https://static.wixstatic.com/media/366606_33968cb8b64f4c36bd11cd4b49167221~mv2.jpg"
+                  alt=""
+                  width={258}
+                  height={198}
+                  unoptimized
+                  className="h-7 w-auto"
+                />
                 <span>WiML at NeurIPS 2026</span>
                 <span className="text-zinc-500">· Mentoring, Paris</span>
               </a>
