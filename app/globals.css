@@ -58,6 +58,13 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
+    /* Keep both outer edges identical to the surrounding page canvas. */
+    linear-gradient(
+      to bottom,
+      var(--ambient-base-a) 0 8px,
+      transparent 64px calc(100% - 64px),
+      var(--ambient-base-a) calc(100% - 8px) 100%
+    ),
     radial-gradient(
       ellipse var(--ambient-glow-1-size) var(--ambient-glow-1-size) at
         var(--ambient-glow-1-x) var(--ambient-glow-1-y),
@@ -96,10 +103,11 @@ body {
   z-index: 1;
 }
 
-/* Match the page canvas and fixed footer to the landing gradient's two edges.
-   The selector stops matching as soon as the landing is left. */
+/* The canvas and gradient edges share one color. Keep the footer clear
+   so the very same background shows through it at any scroll position. */
 html:has(body .landing-ambient) {
-  --landing-viewport-bottom: var(--ambient-base-b);
+  --landing-footer-background: transparent;
+  --landing-footer-border: transparent;
   --landing-footer-filter: none;
   background-color: var(--ambient-base-a);
 }
