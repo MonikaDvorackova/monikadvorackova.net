@@ -39,7 +39,7 @@ export function useBlogCarouselMobileLayout(): boolean {
   );
 }
 
-const SHARED_MARQUEE_SPEED = 44; // CSS pixels per second.
+const SHARED_MARQUEE_SPEED = 25; // CSS pixels per second.
 
 export const BLOG_MARQUEE_SPEED = {
   software: SHARED_MARQUEE_SPEED,
