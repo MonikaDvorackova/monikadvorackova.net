@@ -697,6 +697,23 @@ export default function HomePage() {
 
   const { period: timePeriod, transitionsReady } = useTimeOfDayLighting();
 
+  useEffect(() => {
+    // Assist browsers that use theme-color for their toolbar tint.
+    // Modern Safari also gets the matching page canvas from CSS.
+    const landing = document.querySelector(".landing-ambient");
+    if (!landing) return;
+    const topColor = getComputedStyle(landing)
+      .getPropertyValue("--ambient-base-a")
+      .trim();
+    if (!topColor) return;
+
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = topColor;
+    document.head.prepend(meta);
+    return () => meta.remove();
+  }, [timePeriod]);
+
   return (
     <div
       className="landing-ambient flex flex-col min-h-screen text-text-light dark:text-text-dark"

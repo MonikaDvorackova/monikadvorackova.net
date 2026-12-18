@@ -96,8 +96,20 @@ body {
   z-index: 1;
 }
 
+/* Match the page canvas and fixed footer to the landing gradient's two edges.
+   The selector stops matching as soon as the landing is left. */
+html:has(body .landing-ambient) {
+  --landing-viewport-bottom: var(--ambient-base-b);
+  --landing-footer-filter: none;
+  background-color: var(--ambient-base-a);
+}
+
+html:has(body .landing-ambient) body {
+  background-color: var(--ambient-base-a);
+}
+
 /* 05:00–09:00 — soft warm sunrise */
-.landing-ambient[data-time-period="morning"] {
+:is(.landing-ambient[data-time-period="morning"], html:has(body .landing-ambient[data-time-period="morning"])) {
   --ambient-base-a: #edd9ce;
   --ambient-base-b: #dbc4b5;
   --ambient-glow-1: rgba(255, 220, 190, 0.34);
@@ -112,7 +124,7 @@ body {
 }
 
 /* 09:00–17:00 — clean neutral daylight (closest to original) */
-.landing-ambient[data-time-period="day"] {
+:is(.landing-ambient[data-time-period="day"], html:has(body .landing-ambient[data-time-period="day"])) {
   --ambient-base-a: #e9d7cb;
   --ambient-base-b: #d6c2b7;
   --ambient-glow-1: rgba(255, 252, 247, 0.2);
@@ -127,7 +139,7 @@ body {
 }
 
 /* 17:00–21:00 — warmer golden / beige evening */
-.landing-ambient[data-time-period="evening"] {
+:is(.landing-ambient[data-time-period="evening"], html:has(body .landing-ambient[data-time-period="evening"])) {
   --ambient-base-a: #e6d0c0;
   --ambient-base-b: #d0b8a8;
   --ambient-glow-1: rgba(242, 198, 150, 0.28);
@@ -142,7 +154,7 @@ body {
 }
 
 /* 21:00–05:00 — cooler ambient, not full dark mode */
-.landing-ambient[data-time-period="night"] {
+:is(.landing-ambient[data-time-period="night"], html:has(body .landing-ambient[data-time-period="night"])) {
   --ambient-base-a: #d9cfc8;
   --ambient-base-b: #c4b8b0;
   --ambient-glow-1: rgba(186, 198, 214, 0.18);
