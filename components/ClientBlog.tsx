@@ -27,9 +27,7 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
     let raf = 0;
     let last = performance.now();
     let x = 0;
-    const speedDesktop = 22;
-    const speedMobile = 14;
-    let speed = window.matchMedia("(max-width: 639px)").matches ? speedMobile : speedDesktop;
+    const speed = 29;
     let centerPad = 0;
 
     type DocWithFonts = Document & { fonts?: { ready: Promise<void> } };
@@ -65,7 +63,6 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
     });
 
     const onResize = () => {
-      speed = window.matchMedia("(max-width: 639px)").matches ? speedMobile : speedDesktop;
       recomputeStart();
     };
     window.addEventListener("resize", onResize);
@@ -110,11 +107,11 @@ export default function ClientBlog({ posts, extras = [] }: { posts: ListingPost[
           onTouchCancel={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
           style={
             {
-              "--blog-marquee-sec": "38s",
+              "--blog-marquee-sec": "28s",
               animation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 38s) linear infinite",
+                "blog-carousel-marquee var(--blog-marquee-sec, 28s) linear infinite",
               WebkitAnimation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 38s) linear infinite",
+                "blog-carousel-marquee var(--blog-marquee-sec, 28s) linear infinite",
             } as CSSProperties
           }
         >

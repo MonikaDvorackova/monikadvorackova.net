@@ -204,9 +204,7 @@ export default function PublicationsList() {
     let last = performance.now();
     let x = 0;
     let centerPad = 0;
-    const speedDesktop = 18;
-    const speedMobile = 14;
-    let speed = window.matchMedia("(max-width: 639px)").matches ? speedMobile : speedDesktop;
+    const speed = 20;
 
     type DocWithFonts = Document & { fonts?: { ready: Promise<void> } };
     const fontsReady: Promise<void> =
@@ -239,7 +237,6 @@ export default function PublicationsList() {
     });
 
     const onResize = () => {
-      speed = window.matchMedia("(max-width: 639px)").matches ? speedMobile : speedDesktop;
       recomputeStart();
     };
     window.addEventListener("resize", onResize);
@@ -279,11 +276,11 @@ export default function PublicationsList() {
           onTouchCancel={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
           style={
             {
-              "--blog-marquee-sec": "45s",
+              "--blog-marquee-sec": "46s",
               animation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 45s) linear infinite",
+                "blog-carousel-marquee var(--blog-marquee-sec, 46s) linear infinite",
               WebkitAnimation:
-                "blog-carousel-marquee var(--blog-marquee-sec, 45s) linear infinite",
+                "blog-carousel-marquee var(--blog-marquee-sec, 46s) linear infinite",
             } as CSSProperties
           }
         >

@@ -394,7 +394,7 @@ function EngagementPricingSection({ variant }: { variant: "mobile" | "desktop" }
   );
 }
 
-function ServicesOverlay({ show }: { show: boolean }) {
+function ServicesOverlay({ show, onClose }: { show: boolean; onClose: () => void }) {
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = show ? "hidden" : prev || "";
@@ -429,7 +429,10 @@ function ServicesOverlay({ show }: { show: boolean }) {
           aria-modal="true"
           aria-label="Services"
         >
-          {/* MOBILE ≤480px — fits exactly on phone screen, no scroll */}
+          <button type="button" onClick={onClose} className="absolute right-3 top-2 z-20 min-h-11 rounded-md px-3 text-xs font-medium text-neutral-700 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-[#004cff]">
+            Close
+          </button>
+          {/* Narrow phone layout with native scrolling. */}
           <div
             className="hidden max-[480px]:flex flex-col w-full h-full min-h-0 overflow-y-auto overflow-x-hidden"
             style={{
@@ -475,7 +478,7 @@ function ServicesOverlay({ show }: { show: boolean }) {
           </div>
 
           {/* TABLET/DESKTOP — cohesive services → pricing → stack; scroll if viewport is short */}
-          <div className="max-[480px]:hidden w-full h-full min-h-0 flex flex-col items-center justify-center px-4 sm:px-6 md:px-8 py-3 md:py-5 overflow-hidden overflow-x-hidden">
+          <div className="max-[480px]:hidden w-full h-full min-h-0 flex flex-col items-center px-4 sm:px-6 md:px-8 py-3 md:py-5 overflow-y-auto overflow-x-hidden">
             <div className={`w-full max-w-6xl mx-auto shrink-0 pb-3 md:pb-4 ${overlayLabelServices}`}>
               Services
             </div>
@@ -546,7 +549,6 @@ export default function HomePage() {
   const [heroReducedMotion, setHeroReducedMotion] = useState(false);
   const [heroPointerPaused, setHeroPointerPaused] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
-  const cooldownRef = useRef(false);
   const heroPausedRef = useRef(false);
   const heroAdvanceTimerRef = useRef<number | null>(null);
   const heroFirstAdvanceScheduledRef = useRef(false);
@@ -609,55 +611,32 @@ export default function HomePage() {
     };
   }, [heroReducedMotion, heroSceneCount]);
 
-  // --- Overlay control (vertical scroll/keys/touch) ---
+  // Preserve native vertical scrolling on touch devices and short viewports.
+  // The explicit Services button works regardless of viewport or input.
   useEffect(() => {
-    const COOLDOWN = 350;
-    let touchStartY: number | null = null;
+    const canUseShortcut = () => {
+      if (!window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)").matches) return false;
+      const root = document.scrollingElement;
+      return !!root && root.scrollHeight <= root.clientHeight + 1;
+    };
 
-    const setCooldown = () => {
-      cooldownRef.current = true;
-      window.setTimeout(() => (cooldownRef.current = false), COOLDOWN);
+    const onWheel = (event: WheelEvent) => {
+      if (!showGrid && event.deltaY > Math.abs(event.deltaX) && canUseShortcut()) setShowGrid(true);
     };
-    const open = () => {
-      if (!showGrid && !cooldownRef.current) {
-        setShowGrid(true);
-        setCooldown();
-      }
-    };
-    const close = () => {
-      if (showGrid && !cooldownRef.current) {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && showGrid) {
         setShowGrid(false);
-        setCooldown();
+        return;
+      }
+      if (!showGrid && event.target === document.body && ["PageDown", "ArrowDown", " "].includes(event.key) && canUseShortcut()) {
+        setShowGrid(true);
       }
     };
-
-    const onWheel = (e: WheelEvent) => {
-      if (e.deltaY > 0) open();
-      else close();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (["PageDown", "ArrowDown", " "].includes(e.key)) open();
-      else if (["PageUp", "ArrowUp", "Escape"].includes(e.key)) close();
-    };
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchStartY == null) return;
-      const dy = touchStartY - e.touches[0].clientY;
-      if (dy > 10) open();
-      else if (dy < -10) close();
-    };
-
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("keydown", onKey);
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: true });
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
     };
   }, [showGrid]);
 
@@ -732,6 +711,7 @@ export default function HomePage() {
           >
             <motion.div
               drag="x"
+              style={{ touchAction: "pan-y pinch-zoom" }}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.15}
               onPanEnd={onPanEnd}
@@ -934,19 +914,19 @@ export default function HomePage() {
           </section>
 
           <div className="flex flex-col items-center mt-auto pt-6">
-            <p className="mb-2 max-w-[16rem] px-2 text-center text-[8px] font-semibold tracking-[0.16em] uppercase text-black/30 text-balance">
+            <button type="button" onClick={() => setShowGrid(true)} className="flex min-h-11 max-w-[16rem] flex-col items-center justify-center gap-2 rounded-sm px-2 text-center text-[8px] font-semibold tracking-[0.16em] uppercase text-black/50 text-balance focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#004cff]">
               Services · pricing · stack
-            </p>
-            <motion.div
+            <motion.span
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="text-black/30 mb-3"
+              className="text-black/40"
               aria-hidden
             >
               <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M1 1l7 7 7-7" />
               </svg>
-            </motion.div>
+            </motion.span>
+            </button>
             <footer className="text-[10px] text-neutral-500 text-center py-3">
               © 2027 Monika Dvorackova
             </footer>
@@ -954,7 +934,7 @@ export default function HomePage() {
         </>
       )}
 
-      <ServicesOverlay show={showGrid} />
+      <ServicesOverlay show={showGrid} onClose={() => setShowGrid(false)} />
     </div>
   );
 }

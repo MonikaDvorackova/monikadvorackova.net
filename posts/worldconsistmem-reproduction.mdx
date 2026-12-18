@@ -1,0 +1,21 @@
+---
+title: "When Correct Answers Do Not Add Up to a Consistent World"
+date: "2026-12-19"
+type: "article"
+category: "Research Engineering"
+tags:
+  - World Models
+  - Evaluation
+  - Reproducibility
+tldr: "A public symbolic smoke test for checking cross-query consistency and reproducing benchmark artifacts."
+resources:
+  - type: "github"
+    href: "https://github.com/MonikaDvorackova/worldconsistmem-experiments"
+    label: "Experiment repository"
+---
+
+An answer can look reasonable on its own and still contradict another answer about the same world. WorldConsistMem makes this a separate evaluation question: do several related answers fit the same evolving synthetic world? The researcher’s guide recommends reporting consistency across related answers alongside individual query accuracy rather than relying on either number alone.
+
+The [public reproduction](https://github.com/MonikaDvorackova/worldconsistmem-experiments#public-reproducibility-check) is deliberately small. It regenerates the symbolic smoke benchmark twice in temporary directories, compares the data and metric hashes, and checks that the original frozen benchmark has not changed. The GitHub workflow runs the public tests with locked dependencies on Python 3.10 and 3.12 and publishes reproduction JSON for inspection.
+
+No GPU or API key is needed for this symbolic check. A match means those particular data and metric artifacts were reproduced. It does not reproduce the optional LLM pilot, validate consistency in real environments, or constitute a final study. The [researcher’s guide](https://github.com/MonikaDvorackova/worldconsistmem-experiments/blob/main/RESEARCH.md) provides the reference revision and commands.

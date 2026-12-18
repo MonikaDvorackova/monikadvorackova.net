@@ -194,6 +194,13 @@ a {
   animation-play-state: paused !important;
 }
 
+/* The collection uses natural document scrolling. Only article routes have
+   a fixed navigation bar and a separate article scrollport. */
+.blog-layout:has([data-blog-article]) {
+  height: 100dvh;
+  overflow: hidden;
+}
+
 /* Blog /blog: mobile carousels — duplicated row; -50% = one loop.
    Do NOT gate on prefers-reduced-motion: no-preference only: many devices
    would get no animation at all. Slow down instead of disabling when reduced. */

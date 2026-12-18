@@ -1,0 +1,21 @@
+---
+title: "What Happened After the Tool Said Success?"
+date: "2026-12-19"
+type: "article"
+category: "AI Engineering"
+tags:
+  - Agents
+  - Python
+  - Evaluation
+tldr: "Seven small Python labs on verifying agent actions, handling lost replies, and reporting unknown outcomes."
+resources:
+  - type: "github"
+    href: "https://github.com/MonikaDvorackova/ai-agent-reliability-from-scratch"
+    label: "Course repository"
+---
+
+A tool can reply “success” without making the requested change. It can also make the change and lose the reply. Those two cases point in opposite directions: one calls for checking the state, while the other makes an unguarded retry risky.
+
+[AI Agent Reliability from Scratch](https://github.com/MonikaDvorackova/ai-agent-reliability-from-scratch#start-here) makes that distinction testable. Start by comparing a tool’s report with a separate read-back. Then try the SQLite exercise: a write commits, but the reply is lost. Repeating the same request should still leave exactly one effect. Later exercises ask what to report when a workflow only partially completes or when the observer cannot tell what happened.
+
+The local labs are deterministic and run on Python 3.10+ without API keys, model weights, a GPU, or an external service. From the repository root, run `python -m agent_reliability.course all`. The read-back uses the same simulated store: it can confirm an observed state, not who caused it. These are teaching exercises, not measurements of production reliability.

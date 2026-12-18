@@ -6,6 +6,7 @@ import matter from "gray-matter";
 import { Metadata } from "next";
 import { ReactNode } from "react";
 import Link from "next/link";
+import BlogScrollLock from "@/components/BlogScrollLock";
 
 async function getPostTitle(slug: string): Promise<string> {
   try {
@@ -39,7 +40,8 @@ export default function BlogPostLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <div data-blog-article className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <BlogScrollLock />
       <nav aria-label="Article navigation" className="page-gutter-x shrink-0 border-b border-black/10 bg-[#fdf2e9]">
         <div className="mx-auto max-w-[800px]">
           <Link

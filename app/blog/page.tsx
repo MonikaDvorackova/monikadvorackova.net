@@ -129,26 +129,27 @@ export default function BlogPage() {
     return () => cancelAnimationFrame(frame);
   }, [isLoaded]);
 
-  const softwarePosts = posts.filter((p) => p.type === "software");
+  const softwarePosts = posts.filter(
+    (p) => p.type === "software" && p.slug !== "atlas" && !/^di[-_]?360(?:[-_]|$)/i.test(p.slug)
+  );
   const articlePosts = posts.filter(
     (p) => p.type !== "software" && p.type !== "publication"
   );
 
   const hasSoftware = true;
   const hasPublications = PUBLICATIONS_DATA.length > 0;
-  const hasWritings = articlePosts.length > 0;
   const publicationsTopPad = hasSoftware;
   const writingsTopPad = hasSoftware || hasPublications;
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden w-full text-neutral-900">
+    <div className="flex min-w-0 flex-1 flex-col overflow-x-clip w-full text-neutral-900">
       <motion.div
-        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+        className="flex min-w-0 flex-1 flex-col"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain py-6 sm:py-10 md:py-12">
+        <main className="flex min-w-0 flex-1 flex-col py-6 sm:py-10 md:py-12">
           <div className="page-gutter-x w-full max-w-5xl mx-auto flex flex-col pb-6 sm:pb-10">
             {hasSoftware && (
               <motion.section
@@ -162,6 +163,8 @@ export default function BlogPage() {
                   <SectionLabel>Research &amp; Software</SectionLabel>
                   <SectionPanel>
                     <ClientBlog posts={[
+                      { slug: "agent-reliability-local-labs", title: "AI Agent Reliability from Scratch", date: "2026", tags: ["Agents", "Python", "Evaluation"], description: "Seven local Python labs on approval, state read-back, safe retries, and uncertain outcomes.", resources: [{ type: "github", href: "https://github.com/MonikaDvorackova/ai-agent-reliability-from-scratch", label: "GitHub: AI Agent Reliability from Scratch" }] },
+                      { slug: "worldconsistmem-reproduction", title: "WorldConsistMem Experiments", date: "2026", tags: ["World Models", "Evaluation", "Reproducibility"], description: "A reproducible symbolic smoke benchmark for cross-query consistency in evolving synthetic worlds.", resources: [{ type: "github", href: "https://github.com/MonikaDvorackova/worldconsistmem-experiments", label: "GitHub: WorldConsistMem Experiments" }] },
                       { slug: "latent-dynamics-bench", title: "Latent Dynamics Benchmark", date: "2026", tags: ["World Models", "Evaluation", "Python"], description: "Fits a linear dynamics model on seeded synthetic trajectories and measures multi-step rollout error on held-out trajectories against a persistence baseline.", externalHref: "https://github.com/MonikaDvorackova/latent-dynamics-bench" },
                       { slug: "agent-reliability-bench", title: "Agent Reliability Benchmark", date: "2026", tags: ["Agents", "Evaluation", "Python"], description: "A deterministic benchmark for checking whether observed tool-call sequences match the expected protocol.", externalHref: "https://github.com/MonikaDvorackova/agent-reliability-bench" },
                       ...softwarePosts,
