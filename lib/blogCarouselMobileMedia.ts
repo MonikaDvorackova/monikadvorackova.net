@@ -39,10 +39,12 @@ export function useBlogCarouselMobileLayout(): boolean {
   );
 }
 
+const SHARED_MARQUEE_SPEED = 44; // CSS pixels per second.
+
 export const BLOG_MARQUEE_SPEED = {
-  software: 44,
-  publications: 25,
-  writing: 15,
+  software: SHARED_MARQUEE_SPEED,
+  publications: SHARED_MARQUEE_SPEED,
+  writing: SHARED_MARQUEE_SPEED,
 } as const;
 
 /** CSS moves half of the duplicated track per cycle. Use a distance-based
