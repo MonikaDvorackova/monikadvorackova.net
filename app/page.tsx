@@ -851,12 +851,21 @@ export default function HomePage() {
           </motion.main>
 
           <section aria-labelledby="recognition-heading" className="w-full max-w-2xl mx-auto px-4 pt-3 pb-3 shrink-0">
-            <h2 id="recognition-heading" className="text-center text-[9px] font-semibold tracking-[0.18em] uppercase text-black/40">Selected Recognition</h2>
+            <h2 id="recognition-heading" className="text-center text-[9px] font-semibold tracking-[0.18em] uppercase text-black/40">Featured in &amp; Professional Engagements</h2>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] sm:text-xs text-zinc-700">
               <a href="https://www.oreilly.com/radar/the-preservation-gap-in-the-ai-stack-why-capability-is-advancing-faster-than-reconstructability/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#004cff]"><img src="https://www.oreilly.com/favicon.ico" width="18" height="18" alt="" loading="lazy" />O’Reilly Radar <span className="text-zinc-400">· Author</span></a>
               <a href="https://doi.org/10.37819/Jaike.26.0013" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">JAIKE <span className="text-zinc-400">· Published research</span></a>
               <a href="https://post-training.aitinkerers.org/p/top-ai-demos-49-jev-vs-flash-lite-ambient-ai-voice-gtm" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">AI Tinkerers <span className="text-zinc-400">· Speaker &amp; Spotlight</span></a>
               <a href="https://www.mere-ai-workshop.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#004cff]">MERe AI 2026 <span className="text-zinc-400">· Reviewer</span></a>
+              <a
+                href="https://www.wiml.org/events/wiml-workshop-neurips-2026-%7C-paris-france"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-1 text-center hover:text-[#004cff]"
+              >
+                <span>WiML at NeurIPS 2026</span>
+                <span className="text-zinc-500">· Mentoring, Paris</span>
+              </a>
             </div>
           </section>
 
