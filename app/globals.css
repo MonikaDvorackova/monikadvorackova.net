@@ -28,7 +28,8 @@ body {
    Subtle architectural wash over the existing beige gradient.
    ========================= */
 
-.landing-ambient {
+.landing-ambient,
+.blog-ambient-palette {
   --ambient-base-a: #e9d7cb;
   --ambient-base-b: #d6c2b7;
   --ambient-glow-1: rgba(255, 252, 247, 0.22);
@@ -40,7 +41,9 @@ body {
   --ambient-glow-2-x: 88%;
   --ambient-glow-2-y: 92%;
   --ambient-glow-2-size: 55%;
+}
 
+.landing-ambient {
   position: relative;
   isolation: isolate;
   background: linear-gradient(
@@ -97,7 +100,8 @@ body {
 }
 
 /* 05:00–09:00 — soft warm sunrise */
-.landing-ambient[data-time-period="morning"] {
+.landing-ambient[data-time-period="morning"],
+.blog-ambient-palette[data-time-period="morning"] {
   --ambient-base-a: #edd9ce;
   --ambient-base-b: #dbc4b5;
   --ambient-glow-1: rgba(255, 220, 190, 0.34);
@@ -112,7 +116,8 @@ body {
 }
 
 /* 09:00–17:00 — clean neutral daylight (closest to original) */
-.landing-ambient[data-time-period="day"] {
+.landing-ambient[data-time-period="day"],
+.blog-ambient-palette[data-time-period="day"] {
   --ambient-base-a: #e9d7cb;
   --ambient-base-b: #d6c2b7;
   --ambient-glow-1: rgba(255, 252, 247, 0.2);
@@ -127,7 +132,8 @@ body {
 }
 
 /* 17:00–21:00 — warmer golden / beige evening */
-.landing-ambient[data-time-period="evening"] {
+.landing-ambient[data-time-period="evening"],
+.blog-ambient-palette[data-time-period="evening"] {
   --ambient-base-a: #e6d0c0;
   --ambient-base-b: #d0b8a8;
   --ambient-glow-1: rgba(242, 198, 150, 0.28);
@@ -142,7 +148,8 @@ body {
 }
 
 /* 21:00–05:00 — cooler ambient, not full dark mode */
-.landing-ambient[data-time-period="night"] {
+.landing-ambient[data-time-period="night"],
+.blog-ambient-palette[data-time-period="night"] {
   --ambient-base-a: #d9cfc8;
   --ambient-base-b: #c4b8b0;
   --ambient-glow-1: rgba(186, 198, 214, 0.18);
@@ -156,7 +163,17 @@ body {
   --ambient-glow-2-size: 46%;
 }
 
+/* The blog uses the landing palette without changing the article's reading surface. */
+.blog-ambient-surface {
+  background-color: var(--ambient-base-a);
+}
+
+.blog-ambient-palette[data-ambient-ready="true"] .blog-ambient-surface {
+  transition: background-color 2.8s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .blog-ambient-palette[data-ambient-ready="true"] .blog-ambient-surface,
   .landing-ambient,
   .landing-ambient::before,
   .landing-ambient[data-ambient-ready="true"],
