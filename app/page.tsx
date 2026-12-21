@@ -898,7 +898,7 @@ export default function HomePage() {
               AIGov
             </h2>
             <p className="mt-1 text-[11px] font-medium text-black text-center leading-tight text-balance px-0.5">
-              Audit-ready infrastructure for ML and LLM systems.
+              Permission is all you need.
             </p>
             <p className="mt-0.5 text-[10px] text-zinc-600 text-center leading-tight text-balance max-w-md mx-auto px-0.5">
               A system for evidence, policy enforcement, and compliance-ready AI workflows.

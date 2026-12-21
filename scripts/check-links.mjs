@@ -22,9 +22,13 @@ for (const file of files) {
       catch { bad.push(file + ": " + href); }
     } else if (href.startsWith("/") && !href.startsWith("//") && !href.includes("[") && !href.includes("{")) {
       if (href.startsWith("/api/") || href.startsWith("/blog/") || href.startsWith("/tags/") || href === "/blog" || href === "/") continue;
-      const publicPath = path.join(root, "public", href.split("?")[0].replace(/^\//, ""));
-      const appPath = path.join(root, "app", href.replace(/^\//, ""), "page.tsx");
-      try { statSync(publicPath); } catch { try { statSync(appPath); } catch { bad.push(file + ": missing " + href); } }
+      const pathname = href.split(/[?#]/, 1)[0].replace(/^\//, "");
+      const publicPath = path.join(root, "public", pathname);
+      const appDir = path.join(root, "app", pathname);
+      const destinations = [publicPath, path.join(appDir, "page.tsx"), path.join(appDir, "route.ts")];
+      if (!destinations.some(destination => { try { return statSync(destination).isFile(); } catch { return false; } })) {
+        bad.push(file + ": missing " + href);
+      }
     }
   }
 }
