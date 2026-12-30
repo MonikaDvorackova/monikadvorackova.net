@@ -6,11 +6,38 @@ on:
 permissions:
   contents: write
   pull-requests: write
+concurrency:
+  group: agent-knowledge-refresh
+  cancel-in-progress: false
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Capture review branch state
+        id: review_state
+        run: |
+          ref=refs/heads/automation/agent-knowledge
+          remote=$(git ls-remote --heads origin "$ref")
+          expected=${remote%%[[:space:]]*}
+          if [ -n "$expected" ]; then
+            git fetch --no-tags origin "$ref"
+            if [ "$(git rev-parse FETCH_HEAD)" != "$expected" ]; then
+              echo "Review branch changed during fetch; try again." >&2
+              exit 1
+            fi
+            common=$(git merge-base HEAD "$expected")
+            unrelated=$(git diff --name-only "$common" "$expected" -- . ':(exclude)data/agent/**')
+            authors=$(git log --format=%ae "$common..$expected")
+            if [ -n "$unrelated" ] || { [ -n "$authors" ] && printf '%s\n' "$authors" | grep -Fqvx '41898282+github-actions[bot]@users.noreply.github.com'; }; then
+              echo "Review branch contains non-generated or non-bot changes; manual review required." >&2
+              exit 1
+            fi
+          fi
+          printf 'sha=%s\n' "$expected" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
@@ -31,7 +58,11 @@ jobs:
           git add data/agent
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'chore: refresh public agent knowledge'
-          git push --force-with-lease origin automation/agent-knowledge
-          gh pr view automation/agent-knowledge >/dev/null 2>&1 || gh pr create --head automation/agent-knowledge --base main --title 'Refresh public agent knowledge' --body 'Generated public GitHub snapshot. Verify statuses and checks before merging.'
+          git push --force-with-lease="refs/heads/automation/agent-knowledge:$EXPECTED_REVIEW_SHA" origin automation/agent-knowledge
+          open=$(gh pr list --head automation/agent-knowledge --base main --state open --json number --jq length)
+          if [ "$open" = 0 ]; then
+            gh pr create --head automation/agent-knowledge --base main --title 'Refresh public agent knowledge' --body 'Generated public GitHub snapshot. Verify statuses and checks before merging.'
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_REVIEW_SHA: ${{ steps.review_state.outputs.sha }}
