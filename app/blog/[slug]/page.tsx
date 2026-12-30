@@ -120,8 +120,8 @@ export async function generateMetadata(
       : undefined);
   const date = d.date ? normalizeDate(d.date) : undefined;
 
-  const urlBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "";
-  const canonical = urlBase ? `${urlBase}/blog/${slug}` : undefined;
+  const urlBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://monikadvorackova.net";
+  const canonical = `${urlBase}/blog/${encodeURIComponent(slug)}`;
 
   return {
     title,
